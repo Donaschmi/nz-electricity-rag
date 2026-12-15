@@ -73,6 +73,10 @@ def index_definition(name: str, dim: int):
             searchable=True,
             vector_search_dimensions=dim,
             vector_search_profile_name="hnsw-cosine",
+            # Returned with results so the "is anything relevant?" gate can use the same
+            # cosine similarity as the local store (the hybrid @search.score is RRF).
+            retrievable=True,
+            stored=True,
         ),
     ]
     vector_search = VectorSearch(
