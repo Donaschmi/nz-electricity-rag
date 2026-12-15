@@ -8,9 +8,11 @@
 #
 # Gate: CI fails if any threshold below is missed. `max_` thresholds are upper bounds.
 thresholds:
-  hit_rate: 0.85
-  recall: 0.75
-  mrr: 0.65
+  # Set a little below the current scores (hit 0.97, recall 0.89, MRR 0.87) so that
+  # a real regression fails the build but run-to-run noise does not.
+  hit_rate: 0.90
+  recall: 0.80
+  mrr: 0.80
   max_leakage: 0
 
 questions:

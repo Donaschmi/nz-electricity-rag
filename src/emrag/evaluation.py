@@ -184,6 +184,21 @@ def render_markdown(
         op = "≤" if f"max_{name}" in thresholds else "≥"
         lines.append(f"| {name} | {m[name]} | {f'{op} {t}' if t is not None else '—'} |")
     lines += ["", f"**Gate: {'PASS' if not failures else 'FAIL: ' + '; '.join(failures)}**", ""]
+    by_kind: dict[str, list[float]] = {}
+    for r in main.results:
+        group = "answerable" if r.expected else r.kind
+        by_kind.setdefault(group, []).append(r.best_score)
+    lines += [
+        "## Similarity calibration (best cosine score per question)",
+        "",
+        "Used to choose `EMRAG_MIN_SCORE`, the retrieval gate below which the assistant declines.",
+        "",
+        "| Questions | n | min | max |",
+        "|---|---|---|---|",
+    ]
+    for group, vals in sorted(by_kind.items()):
+        lines.append(f"| {group} | {len(vals)} | {min(vals):.3f} | {max(vals):.3f} |")
+    lines.append("")
     if ablations:
         lines += [
             "## Hybrid vs single-method retrieval",
