@@ -1,0 +1,492 @@
+{
+  "ea_about-us_what-we-do": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:19+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "a8d77bb999b634803c9b202295586c2b38cbd400fd9e0aab57118256e4570418",
+    "url": "https://www.ea.govt.nz/about-us/what-we-do/"
+  },
+  "ea_about-us_who-we-are": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:16+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "6faf3aaf250703b02dbdbba8a75e7357c4ab85ee22abe1f4954849e17847e27d",
+    "url": "https://www.ea.govt.nz/about-us/who-we-are/"
+  },
+  "ea_about-us_who-we-are_how-we-are-funded": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:17+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "3378ef33c08f7a9a8b128a3eacb5616b33d6c1ad66d8b9e64bc8aa067adad693",
+    "url": "https://www.ea.govt.nz/about-us/who-we-are/how-we-are-funded/"
+  },
+  "ea_code-and-compliance_acts-and-regulations": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:09+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "bb2fd90347969afc90efc767368069b2bfaf8615ccaa947628e882469ba49ba7",
+    "url": "https://www.ea.govt.nz/code-and-compliance/acts-and-regulations/"
+  },
+  "ea_code-and-compliance_code": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:08+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "7581f761655b4e3ca740b1beb09c6400981bfdeaa30aa22691d9dbf80d9d5047",
+    "url": "https://www.ea.govt.nz/code-and-compliance/code/"
+  },
+  "ea_code-and-compliance_compliance-monitoring-enforcement": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:11+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "903d593138ab20c67860d93d3e8d70e2420eb24e55e522ba99f762431c5f651f",
+    "url": "https://www.ea.govt.nz/code-and-compliance/compliance-monitoring-enforcement/"
+  },
+  "ea_code-and-compliance_exemptions": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:14+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "beea217172b3987d773aa9a70acc94160c9065da55b1027215ea3e5f43abb3f2",
+    "url": "https://www.ea.govt.nz/code-and-compliance/exemptions/"
+  },
+  "ea_code-and-compliance_report-a-breach": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:13+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "3dc851b5f11f3c43701fc61dd2df987bb23086650b9617ac2a7579c8d04bc37d",
+    "url": "https://www.ea.govt.nz/code-and-compliance/report-a-breach/"
+  },
+  "ea_data-and-insights_charts-and-dashboards_hedging-with-base-load-futures-tutorial": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:06+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "01ae270a5f8efa7324a82e4fd7686f699402cb57a0e7ec97c146b0f79f001271",
+    "url": "https://www.ea.govt.nz/data-and-insights/charts-and-dashboards/hedging-with-base-load-futures-tutorial/"
+  },
+  "ea_data-and-insights_how-to-access-our-downloadable-datasets": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:03+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "24e8c3e6620bd31396b2dcc6f5eddf5bca4111d47d4bc442675df1ad9fffcf16",
+    "url": "https://www.ea.govt.nz/data-and-insights/how-to-access-our-downloadable-datasets/"
+  },
+  "ea_data-and-insights_tools-and-apis": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:05+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "cbdffc5185f8527d5ce763e4deac3fecd1b12eeb034afb0aeae9cebe0e2c39e3",
+    "url": "https://www.ea.govt.nz/data-and-insights/tools-and-apis/"
+  },
+  "ea_industry_distribution_about": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:40+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "167a4563cb8c2ee2b030f7726d9494b6ea270f8d099e9c3ee05a911211b0cfe8",
+    "url": "https://www.ea.govt.nz/industry/distribution/about/"
+  },
+  "ea_industry_distribution_distributed-generation": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:43+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "d8cfd69dfe2cbbafcc42735056ff6307de505b08623b7b46b7cef5877a48fb8f",
+    "url": "https://www.ea.govt.nz/industry/distribution/distributed-generation/"
+  },
+  "ea_industry_distribution_distribution-losses": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:44+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "79014bb1fd3536e6645ec5117a0341ae5f8434de3540b7736755de0f4c7ee085",
+    "url": "https://www.ea.govt.nz/industry/distribution/distribution-losses/"
+  },
+  "ea_industry_distribution_distribution-pricing": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:41+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "6e39082bcb8c5e8bde2461d0c143a8487655c503eeb1c0c94d2300c5093c8611",
+    "url": "https://www.ea.govt.nz/industry/distribution/distribution-pricing/"
+  },
+  "ea_industry_electricity-innovation-sandbox_about": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:00+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "7c068e1115e2402c18d148a5d466d2cd27648d7faed0c56a0ab0a88683331efd",
+    "url": "https://www.ea.govt.nz/industry/electricity-innovation-sandbox/about/"
+  },
+  "ea_industry_mosp": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:52+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "66603eda4262bc1ea144ad4f4419df66dfe62ac1835fd2ec4ed5964bdf562bfe",
+    "url": "https://www.ea.govt.nz/industry/mosp/"
+  },
+  "ea_industry_mosp_clearing-manager": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:54+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "06066e7bbb89f086952a8c6acbed08c66c5b64bfb941110f990ae09c9ba787b0",
+    "url": "https://www.ea.govt.nz/industry/mosp/clearing-manager/"
+  },
+  "ea_industry_mosp_ftr-manager": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:55+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "19e8d19e0162b2a0fae0985aaf7d908fdfdf30957a00c8004410c650a3a25ed7",
+    "url": "https://www.ea.govt.nz/industry/mosp/ftr-manager/"
+  },
+  "ea_industry_mosp_reconciliation-manager": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:57+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "0bfc76a57725f5e5d178003978cac1032ad4a53ec3a06a8fdffacc6094ca0f47",
+    "url": "https://www.ea.govt.nz/industry/mosp/reconciliation-manager/"
+  },
+  "ea_industry_mosp_system-operator": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:58+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "9fe924c3fa5d63b915847064e5ec090fcb04f4a764affdf0191cf7e41ccc4354",
+    "url": "https://www.ea.govt.nz/industry/mosp/system-operator/"
+  },
+  "ea_industry_new-participants": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:38:01+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "b31975e22b7d3827da1616264fba9aff6205581c3fae110bcbfcbe0e3b5c6381",
+    "url": "https://www.ea.govt.nz/industry/new-participants/"
+  },
+  "ea_industry_retail": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:46+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "92b56cce7b199ec94f8d5b8122c4551bf805875ad518beec69dc55029eb0af49",
+    "url": "https://www.ea.govt.nz/industry/retail/"
+  },
+  "ea_industry_retail_electricity-registry": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:47+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "37950e44eb7f16f958ea749041cce4ba5900a461568bbba3023c5ffa8961be8c",
+    "url": "https://www.ea.govt.nz/industry/retail/electricity-registry/"
+  },
+  "ea_industry_retail_metering": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:49+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "a1276daf7fb60d7fef3acb874ad01c84aecbc55bee07558e674dc756f711d68e",
+    "url": "https://www.ea.govt.nz/industry/retail/metering/"
+  },
+  "ea_industry_retail_reconciliation": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:50+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "34ab7d5f360212d433c19c0c6a2fa4f77164c3dcf57b5a0063c5ee9fdb6ff56c",
+    "url": "https://www.ea.govt.nz/industry/retail/reconciliation/"
+  },
+  "ea_industry_transmission": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:38+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "f35c6bc3a372a1faee5b5da431167606dd4533076aa73396340d455cf624b33d",
+    "url": "https://www.ea.govt.nz/industry/transmission/"
+  },
+  "ea_industry_wholesale": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:28+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "19d83be97700fe8694ba7efd25c310f832f93f1ef973e656517c79470d750b60",
+    "url": "https://www.ea.govt.nz/industry/wholesale/"
+  },
+  "ea_industry_wholesale_about-thermal-fuels": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:36+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "f4918f634e8349fdf97aa021cfceaff5face61ea7e99cafbad470d1bdcb65214",
+    "url": "https://www.ea.govt.nz/industry/wholesale/about-thermal-fuels/"
+  },
+  "ea_industry_wholesale_hedge-market": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:30+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "7df7b2a60c2d7c6c46e3a4e47ae9016e2aa55dc30653cf3489159e7e089162b3",
+    "url": "https://www.ea.govt.nz/industry/wholesale/hedge-market/"
+  },
+  "ea_industry_wholesale_security-of-supply": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:32+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "46f03bce7af67ede393480f5575c2b03f49852581c047a74581f7a2310266293",
+    "url": "https://www.ea.govt.nz/industry/wholesale/security-of-supply/"
+  },
+  "ea_industry_wholesale_spot-market": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:29+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "06d5f0fcf82ec4f3f481d4fc794fc0e47e77add4f59f582e9f9882bbcaa87966",
+    "url": "https://www.ea.govt.nz/industry/wholesale/spot-market/"
+  },
+  "ea_industry_wholesale_uts": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:35+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "5a6931388e00ab8a11051752a4d8fea87286b9b663e852a7ac7c4d13a4440f79",
+    "url": "https://www.ea.govt.nz/industry/wholesale/uts/"
+  },
+  "ea_industry_wholesale_wits": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:34+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "22804404a4aa183b3dc04a6105061a06b4e24e4c7369a088ad6f09f69d45f79c",
+    "url": "https://www.ea.govt.nz/industry/wholesale/wits/"
+  },
+  "ea_your-power_bill": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:09+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "583d8a557046feea521407cb0373641ab018caa84ee4ee1f4ae069d63345132b",
+    "url": "https://www.ea.govt.nz/your-power/bill/"
+  },
+  "ea_your-power_compare-and-switch": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:12+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "b4fbda3ff11022b8b096359cac96d5986ff80f5966066a29469b2c81ed360a4a",
+    "url": "https://www.ea.govt.nz/your-power/compare-and-switch/"
+  },
+  "ea_your-power_consumer-care-obligations": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:16+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "98f67fc5d296dea60485534021dc8e2be761fd1d3d52df7a413197827e0f79c0",
+    "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/"
+  },
+  "ea_your-power_consumer-care-obligations_if-you-rely-on-electricity-for-medical-reasons": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:20+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "8734cc4368192d905f6e54c1b3c7ecd3d8feb38ede76dcb1a7aa06f56b975722",
+    "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-you-rely-on-electricity-for-medical-reasons/"
+  },
+  "ea_your-power_consumer-care-obligations_if-your-power-company-doesnt-meet-their-obligations": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:21+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "037697639bcc12ce93177b6031f8854dd983b8aae043fb829a4b1447fff3b152",
+    "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-your-power-company-doesnt-meet-their-obligations/"
+  },
+  "ea_your-power_consumer-care-obligations_if-youre-finding-it-hard-to-pay-your-bill": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:19+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "1b2474c70c91dbbaefc397bd49332276f871b3e10a6686b08cef31a79587566b",
+    "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-finding-it-hard-to-pay-your-bill/"
+  },
+  "ea_your-power_consumer-care-obligations_if-youre-signing-up-to-a-new-power-company": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:18+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "29dcb30439199c256138c602bcd9f9d5ba4fb808ae8092830bbbbf3afe9e5de2",
+    "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-signing-up-to-a-new-power-company/"
+  },
+  "ea_your-power_how-electricity-works": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:07+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "33cb628e33bef8f0be4b79a3a30acc5c257e7380d645d47f70f51719961fdad9",
+    "url": "https://www.ea.govt.nz/your-power/how-electricity-works/"
+  },
+  "ea_your-power_keeping-the-lights-on": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:13+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "6cbd6e10e911a2220ef21d02a0a7dc52df5fea351fa53993a1ef62160766ac63",
+    "url": "https://www.ea.govt.nz/your-power/keeping-the-lights-on/"
+  },
+  "ea_your-power_meters": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:23+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "7716cfe390e3b39388857303f7835df69c7fc5fff8ad8da8dcf0427e652b7497",
+    "url": "https://www.ea.govt.nz/your-power/meters/"
+  },
+  "ea_your-power_new-zealands-electricity-sector": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:08+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "146080bbe2e32890f717c6dc46c6875a10416b40ddc1fa47a1c96600aad8c5da",
+    "url": "https://www.ea.govt.nz/your-power/new-zealands-electricity-sector/"
+  },
+  "ea_your-power_plug-in-generation": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:26+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "1c1ee3a9a4a9e7a2627e4ad5c227c7c33bdbcafd3fafc71572eeb11cc96f94ad",
+    "url": "https://www.ea.govt.nz/your-power/plug-in-generation/"
+  },
+  "ea_your-power_power-outages": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:15+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "b84163683fee20969444f373c64cf549235eb2b479e0e683748e71c6b0c847f2",
+    "url": "https://www.ea.govt.nz/your-power/power-outages/"
+  },
+  "ea_your-power_solar-power": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:25+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "edee6b3ca1db1797b58db67f234404f467badf2a84c54b6f4cd07440b35b90db",
+    "url": "https://www.ea.govt.nz/your-power/solar-power/"
+  },
+  "ea_your-power_ways-to-save-energy_how-to-get-cheaper-power-bills-with-a-time-of-use-plan": {
+    "access": [
+      "public"
+    ],
+    "etag": null,
+    "fetched_at": "2026-12-15T02:37:11+00:00",
+    "last_modified_header": null,
+    "raw_sha256": "584f580fec2c6adfedb41e239f56f79e973bf0bf5d321202f4adbf40d74b43d9",
+    "url": "https://www.ea.govt.nz/your-power/ways-to-save-energy/how-to-get-cheaper-power-bills-with-a-time-of-use-plan/"
+  }
+}
