@@ -52,6 +52,20 @@ jobs:
           echo "$out" | grep -q "new=0 changed=0" && echo "$out" | grep -q "deleted=0 chunks_upserted=0 chunks_deleted=0"
       - name: Retrieval evaluation + quality gate
         run: emrag eval --out eval/results.md
+      - name: Demo questions (extractive mode, no LLM)
+        run: |
+          {
+            echo '$ emrag ask "Who calculates the final prices for each trading period?"'
+            emrag ask "Who calculates the final prices for each trading period?"
+            echo; echo '$ emrag ask "When is the price spike flag raised?"'
+            emrag ask "When is the price spike flag raised?"
+            echo; echo '$ emrag ask "When is the price spike flag raised?" --as staff'
+            emrag ask "When is the price spike flag raised?" --as staff
+            echo; echo '$ emrag ask "How do I make a pavlova?"'
+            emrag ask "How do I make a pavlova?"
+          } > demo.txt
+          cat demo.txt
+          python -c "import sys; b=open('demo.txt').read().replace('%','%25').replace('\n','%0A'); print('::notice title=Demo::'+b)"
       - name: Publish results to job summary
         if: always()
         run: test -f eval/results.md && cat eval/results.md >> "$GITHUB_STEP_SUMMARY" || true
