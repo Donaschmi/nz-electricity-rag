@@ -61,3 +61,12 @@ def test_question_set_references_real_documents():
     questions, _ = load_questions(root / "eval/questions.yaml")
     missing = {e for q in questions for e in q.expected} - ids
     assert not missing
+
+
+def test_weighted_rrf():
+    from emrag.stores.base import rrf_fuse
+
+    plain = rrf_fuse([["a", "b"], ["b", "a"]])
+    assert plain["a"] == plain["b"]
+    weighted = rrf_fuse([["a", "b"], ["b", "a"]], weights=[2.0, 1.0])
+    assert weighted["a"] > weighted["b"]

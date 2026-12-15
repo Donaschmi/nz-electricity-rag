@@ -40,7 +40,8 @@ def get_store(settings: Settings):
             check_search_endpoint(settings.azure_search_endpoint),
             settings.azure_search_api_key,
             settings.azure_search_index,
+            vector_weight=settings.emrag_vector_weight,
         )
     from emrag.stores.duckdb_store import DuckDBStore
 
-    return DuckDBStore(settings.emrag_duckdb_path)
+    return DuckDBStore(settings.emrag_duckdb_path, vector_weight=settings.emrag_vector_weight)

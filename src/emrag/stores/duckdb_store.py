@@ -41,7 +41,8 @@ def _load_fts(con: duckdb.DuckDBPyConnection) -> None:
 
 
 class DuckDBStore:
-    def __init__(self, path: str = ":memory:"):
+    def __init__(self, path: str = ":memory:", vector_weight: float = 1.0):
+        self.vector_weight = vector_weight
         self.con = duckdb.connect(path)
         _load_fts(self.con)
         self.dim: int | None = None
@@ -195,7 +196,8 @@ class DuckDBStore:
             "vector": [[r[0] for r in vec_rows]],
             "keyword": [[r[0] for r in kw_rows]],
         }[mode]
-        fused = rrf_fuse(rankings)
+        weights = [self.vector_weight, 1.0] if mode == "hybrid" else None
+        fused = rrf_fuse(rankings, weights=weights)
         top = sorted(fused, key=fused.get, reverse=True)[:k]
         if not top:
             return []

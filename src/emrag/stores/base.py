@@ -31,15 +31,19 @@ class VectorStore(Protocol):
         """Hybrid (keyword + vector) search restricted to chunks visible to `groups`."""
 
 
-def rrf_fuse(rankings: Sequence[Sequence[str]], k: int = 60) -> dict[str, float]:
-    """Reciprocal Rank Fusion: score(d) = sum over rankings of 1 / (k + rank(d)).
+def rrf_fuse(
+    rankings: Sequence[Sequence[str]], k: int = 60, weights: Sequence[float] | None = None
+) -> dict[str, float]:
+    """Weighted Reciprocal Rank Fusion: score(d) = sum over rankings of w / (k + rank(d)).
 
     Rank-based, so BM25 scores and cosine similarities never need to be put on
     the same scale. k=60 is the constant from the original paper and the one
     Azure AI Search uses for hybrid queries.
+    Azure AI Search applies the same per-query weight (`VectorizedQuery.weight`).
     """
+    weights = weights or [1.0] * len(rankings)
     scores: dict[str, float] = {}
-    for ranking in rankings:
+    for ranking, w in zip(rankings, weights, strict=True):
         for rank, item in enumerate(ranking, start=1):
-            scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
+            scores[item] = scores.get(item, 0.0) + w / (k + rank)
     return scores

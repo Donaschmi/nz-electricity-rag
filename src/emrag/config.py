@@ -30,6 +30,9 @@ class Settings(BaseSettings):
 
     # Retrieval / answering
     emrag_top_k: int = 5
+    # Weight of the vector ranking in hybrid RRF (keyword ranking weight is 1).
+    # Natural-language questions are mostly paraphrases, so vectors deserve more say.
+    emrag_vector_weight: float = 2.0
     # Below this cosine similarity for the best hit, the assistant declines to answer.
     # Calibrated on the eval set: answerable questions score >= 0.68, out-of-scope <= 0.62.
     emrag_min_score: float = 0.65

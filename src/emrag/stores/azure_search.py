@@ -99,11 +99,12 @@ def access_filter(groups: Sequence[str]) -> str:
 
 
 class AzureSearchStore:
-    def __init__(self, endpoint: str, api_key: str, index_name: str):
+    def __init__(self, endpoint: str, api_key: str, index_name: str, vector_weight: float = 1.0):
         from azure.core.credentials import AzureKeyCredential
         from azure.search.documents import SearchClient
         from azure.search.documents.indexes import SearchIndexClient
 
+        self.vector_weight = vector_weight
         cred = AzureKeyCredential(api_key)
         self.index_name = index_name
         self.index_client = SearchIndexClient(endpoint, cred)
@@ -184,7 +185,10 @@ class AzureSearchStore:
         from azure.search.documents.models import VectorizedQuery
 
         vq = VectorizedQuery(
-            vector=vector.astype(float).tolist(), k_nearest_neighbors=CANDIDATES, fields="embedding"
+            vector=vector.astype(float).tolist(),
+            k_nearest_neighbors=CANDIDATES,
+            fields="embedding",
+            weight=self.vector_weight,
         )
         results = self.client.search(
             search_text=None if mode == "vector" else text,
