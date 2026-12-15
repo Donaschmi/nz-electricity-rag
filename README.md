@@ -205,17 +205,39 @@ retrieve the right *source*?) with k = 5.
 | recall@5 | 0.887 | 0.887 | 0.807 | ≥ 0.80 |
 | MRR | 0.871 | 0.876 | 0.765 | ≥ 0.80 |
 | permission leakage | 0 | — | — | = 0 |
+
+Same questions against **Azure AI Search** (Free tier, same chunks and vectors):
+
+| Metric | Hybrid | Vector only | Keyword only |
+|---|---|---|---|
+| hit rate@5 | 0.871 | 0.968 | 0.807 |
+| recall@5 | 0.812 | 0.887 | 0.731 |
+| MRR | 0.825 | 0.876 | 0.790 |
+| permission leakage | 0 | — | — |
 <!-- EVAL:END -->
 
 Full report, including per-question misses and the similarity calibration used to set
 the decline threshold: [`eval/results.md`](eval/results.md), regenerated on every CI run
 and shown in the run's summary.
 
+**Local vs Azure.** Vector-only results are identical on both backends, as they should be:
+same vectors, cosine metric, and HNSW finds the exact neighbours at this size. The gap is
+entirely on the keyword side. Azure's `en.microsoft` analyzer and BM25 settings rank
+differently from DuckDB's Porter stemmer, and with standard (equal-weight) RRF, weaker keyword
+rankings displace good vector hits on paraphrased questions. Giving the vector query twice the
+weight in the fusion (`EMRAG_VECTOR_WEIGHT=2`, i.e. Azure's `VectorizedQuery.weight`) raised
+Azure hybrid hit rate to 0.903, but lowered local hybrid to 0.935. With 31 answerable
+questions, either change is a single question or two, so the default stays at standard RRF
+and the knob is documented rather than tuned to this small set. The local index is the CI
+gate. The Azure evaluation runs on every push to `main` as a report, so a difference between
+the backends is visible without blocking merges on a free-tier service.
+
 **What the numbers say.** Vector search does the heavy lifting on this corpus. Keyword-only
-retrieval misses most of the paraphrased questions. Hybrid matches vector-only on hit rate
-and recall, with a marginally lower MRR. It is kept because it protects exact-term queries
-(product names, Code part numbers) that small embedding models handle poorly, and because it
-mirrors the Azure configuration. The one consistent miss (`cant-afford-bill`) retrieves the
+retrieval misses most of the paraphrased questions. Hybrid does not beat vector-only on this
+question set (the honest finding). It is kept because it protects exact-term queries (product
+names, Code part numbers, ICP identifiers) that small embedding models handle poorly and that
+this paraphrase-heavy set under-represents. The next step is adding exact-term questions to
+the set, then deciding with data. The one consistent miss (`cant-afford-bill`) retrieves the
 general retail and bill pages instead of the hardship page: a candidate for query rewriting
 or a reranker.
 
@@ -254,8 +276,8 @@ also evaluates the Azure index, and the weekly sync keeps it current.
 - **`ci.yml`** (every push and pull request): ruff lint + format check, unit tests, build
   the index from the snapshot, **re-run ingest and assert it is a no-op**, run the
   retrieval evaluation and **fail below the thresholds**, run demo questions, publish the
-  report to the job summary. If Azure secrets are configured, a third job syncs and
-  evaluates the Azure index.
+  report to the job summary. If Azure secrets are configured, a third job syncs the
+  Azure index (verifying the re-run is a no-op) and evaluates it, report-only.
 - **`sync.yml`** (weekly and on demand): fetch the live pages, commit the snapshot diff,
   and sync Azure AI Search.
 
