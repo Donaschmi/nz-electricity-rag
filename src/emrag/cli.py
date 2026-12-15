@@ -105,7 +105,7 @@ def cmd_eval(args) -> int:
     k = args.k or s.emrag_top_k
     main = run_eval(retriever, questions, k, s.emrag_min_score)
     ablations = []
-    if s.emrag_store == "duckdb" and not args.no_ablation:
+    if not args.no_ablation:
         ablations = [
             run_eval(retriever, questions, k, s.emrag_min_score, mode=m)
             for m in ("vector", "keyword")

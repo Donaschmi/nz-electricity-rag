@@ -172,18 +172,23 @@ class AzureSearchStore:
             return {}
         return {d: IndexedDoc(d, h, frozenset(ids)) for d, (h, ids) in acc.items()}
 
-    def search(self, text: str, vector: np.ndarray, k: int, groups: Sequence[str]) -> list[Hit]:
+    def search(
+        self,
+        text: str,
+        vector: np.ndarray,
+        k: int,
+        groups: Sequence[str],
+        mode: str = "hybrid",
+    ) -> list[Hit]:
+        """mode: "hybrid" (default), "vector" or "keyword" (the latter two for ablations)."""
         from azure.search.documents.models import VectorizedQuery
 
+        vq = VectorizedQuery(
+            vector=vector.astype(float).tolist(), k_nearest_neighbors=CANDIDATES, fields="embedding"
+        )
         results = self.client.search(
-            search_text=text,
-            vector_queries=[
-                VectorizedQuery(
-                    vector=vector.astype(float).tolist(),
-                    k_nearest_neighbors=CANDIDATES,
-                    fields="embedding",
-                )
-            ],
+            search_text=None if mode == "vector" else text,
+            vector_queries=None if mode == "keyword" else [vq],
             vector_filter_mode="preFilter",
             filter=access_filter(groups),
             select=[*_SELECT, "embedding"],
