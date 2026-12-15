@@ -107,6 +107,9 @@ jobs:
       - name: Sync Azure index and evaluate
         if: steps.creds.outputs.ok == 'true'
         run: |
-          emrag ingest
-          emrag eval --out eval/results-azure.md --no-ablation
+          set -o pipefail
+          report_error() { echo "::error title=Azure step failed::$(tail -c 1500 out.log | tr '\n' ' ')"; exit 1; }
+          emrag ingest 2>&1 | tee out.log || report_error
+          echo "::notice title=Azure ingest::$(tail -n 4 out.log | tr '\n' ' ')"
+          emrag eval --out eval/results-azure.md --no-ablation 2>&1 | tee out.log || report_error
           cat eval/results-azure.md >> "$GITHUB_STEP_SUMMARY"
