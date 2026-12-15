@@ -35,29 +35,36 @@ class AzureOpenAILLM:
 
 
 class ExtractiveLLM:
-    """No model at all: quotes the most query-relevant sentence from each top source.
+    """No model at all: quotes the most query-relevant sentence from the top sources.
 
     Costs nothing and needs no network, so CI and offline demos still exercise
-    the full answer path (citations, source list, abstention).
+    the full answer path (citations, source list, abstention). A sentence is only
+    quoted if it shares at least half of the question's content words; otherwise
+    it reports INSUFFICIENT_CONTEXT, like the LLM is instructed to.
     """
 
     name = "extractive"
+    max_sentence_words = 60
+
+    @staticmethod
+    def _terms(text: str) -> set[str]:
+        return {t.rstrip("s") for t in re.findall(r"[a-z0-9]+", text.lower()) if len(t) > 3}
 
     def complete(self, system: str, user: str) -> str:
-        question = user.split("QUESTION:", 1)[-1].strip().lower()
-        q_terms = {t for t in re.findall(r"[a-z0-9]+", question) if len(t) > 3}
+        q_terms = self._terms(user.split("QUESTION:", 1)[-1])
+        needed = max(1, (len(q_terms) + 1) // 2)
+        block = re.compile(r"\[(\d+)\][^\n]*\n(.*?)(?=\n\[\d+\]|\nQUESTION:|\Z)", re.S)
         parts = []
-        for num, body in re.findall(
-            r"\[(\d+)\][^\n]*\n(.*?)(?=\n\[\d+\]|\nQUESTION:|\Z)", user, re.S
-        ):
-            sentences = re.split(r"(?<=[.!?])\s+", body.strip())
-            best = max(
-                sentences,
-                key=lambda s: len(q_terms & set(re.findall(r"[a-z0-9]+", s.lower()))),
-                default="",
-            )
-            if best:
-                parts.append(f"{best.strip()} [{num}]")
+        for num, body in block.findall(user):
+            sentences = [
+                s.strip()
+                for s in re.split(r"(?<=[.!?])\s+|\n+", body)
+                if s.strip() and len(s.split()) <= self.max_sentence_words
+            ]
+            scored = [(len(q_terms & self._terms(s)), s) for s in sentences]
+            overlap, best = max(scored, default=(0, ""))
+            if overlap >= needed:
+                parts.append(f"{best} [{num}]")
             if len(parts) == 2:
                 break
         return " ".join(parts) if parts else NO_ANSWER

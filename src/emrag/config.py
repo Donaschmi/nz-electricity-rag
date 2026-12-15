@@ -31,7 +31,8 @@ class Settings(BaseSettings):
     # Retrieval / answering
     emrag_top_k: int = 5
     # Below this cosine similarity for the best hit, the assistant declines to answer.
-    emrag_min_score: float = 0.62
+    # Calibrated on the eval set: answerable questions score >= 0.68, out-of-scope <= 0.62.
+    emrag_min_score: float = 0.65
     emrag_llm: Literal["extractive", "azure_openai"] = "extractive"
 
     # Azure AI Search

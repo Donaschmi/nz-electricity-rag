@@ -60,7 +60,7 @@ class Answer:
         lines = [self.text, "", "Sources:"]
         for s in self.sources:
             where = f"{s.title} — {s.section}" if s.section else s.title
-            date = f" (updated {s.last_modified})" if s.last_modified else ""
+            date = f" (as of {s.last_modified})" if s.last_modified else ""
             lines.append(f"  [{s.number}] {where}{date}\n      {s.url}")
         return "\n".join(lines)
 
@@ -80,7 +80,7 @@ def answer_question(
     llm: LLM,
     groups: Sequence[str] = (),
     k: int = 5,
-    min_score: float = 0.62,
+    min_score: float = 0.65,
 ) -> Answer:
     hits = retriever.search(question, groups, k)
     if not hits or max(h.vector_score for h in hits) < min_score:

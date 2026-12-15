@@ -67,3 +67,10 @@ def test_extractive_mode_produces_cited_answer(retriever):
     )
     assert not ans.abstained
     assert ans.sources and ans.sources[0].title == "Hedge"
+
+
+def test_extractive_mode_declines_when_no_sentence_matches(retriever):
+    ans = answer_question(
+        "When is the price spike flag raised?", retriever, ExtractiveLLM(), min_score=0.0
+    )
+    assert ans.abstained and "no answer" in ans.reason
