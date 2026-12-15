@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -115,10 +116,18 @@ def cmd_eval(args) -> int:
         Path(args.out).write_text(md)
         write_json(Path(args.out).with_suffix(".json"), main, ablations)
     print(md)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        _annotate(md)
     if failures and not args.no_gate:
         print("Retrieval quality gate FAILED", file=sys.stderr)
         return 1
     return 0
+
+
+def _annotate(md: str) -> None:
+    """Surface the report as GitHub Actions annotations (visible on the run page and via API)."""
+    body = md.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+    print(f"::notice title=Retrieval evaluation::{body}")
 
 
 def cmd_stats(args) -> int:
