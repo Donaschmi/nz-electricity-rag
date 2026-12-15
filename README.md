@@ -15,12 +15,18 @@ cloud credentials.
 
 ```text
 $ emrag ask "Who calculates the final prices for each trading period?"
-The clearing manager calculates and publishes the spot prices at which market
-transactions settle for each half-hour trading period. [1]
+The clearing manager uses the dispatch price to calculate about 12,000 final prices
+every day (one price for each trading period at each node), which are then published
+through the wholesale information trading system. [1] ...
 
 Sources:
   [1] Spot market — Calculating prices
       https://www.ea.govt.nz/industry/wholesale/spot-market/
+  [4] APIs and tools — vSPD (vectorised Scheduling, Pricing and Dispatch)
+      https://www.ea.govt.nz/data-and-insights/tools-and-apis/
+
+$ emrag ask "When is the price spike flag raised?"            # public user
+I can't answer that from the indexed sources.  (reason: model found no answer in sources)
 
 $ emrag ask "When is the price spike flag raised?" --as staff
 A price spike flag is raised when the final spot price at a reference node exceeds
@@ -31,8 +37,12 @@ Sources:
       internal://dashboard-metric-definitions.md
 
 $ emrag ask "How do I make a pavlova?"
-I can't answer that from the indexed sources. (reason: best similarity 0.52 < 0.65)
+I can't answer that from the indexed sources.  (reason: best similarity 0.52 < 0.65)
 ```
+
+Output above is from CI, in the free `extractive` answer mode (no LLM). With
+`EMRAG_LLM=azure_openai` the same retrieval feeds a chat model that writes a short
+answer with the same `[n]` citations.
 
 ## What it demonstrates
 
