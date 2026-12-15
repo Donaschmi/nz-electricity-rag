@@ -2,8 +2,8 @@
 
 1. Respect document structure: a chunk never spans two sections, so every chunk
    has a meaningful `section` for citations.
-2. Small neighbouring sections under the same parent heading are merged, so we
-   don't index lots of 15-word fragments with weak embeddings.
+2. A section shorter than `min_words` is merged into the next one (keeping the
+   next heading inline), so we don't index 15-word fragments with weak embeddings.
 3. Long sections are cut into overlapping windows on sentence boundaries where
    possible, so a fact near a boundary is still retrievable from at least one chunk.
 
@@ -77,13 +77,8 @@ def _merge_small(sections: tuple[Section, ...], cfg: ChunkConfig) -> list[Sectio
     for sec in sections:
         if merged:
             prev = merged[-1]
-            same_parent = prev.heading_path[:1] == sec.heading_path[:1]
             prev_words = len(prev.text.split())
-            if (
-                same_parent
-                and prev_words < cfg.min_words
-                and prev_words + len(sec.text.split()) <= cfg.max_words
-            ):
+            if prev_words < cfg.min_words and prev_words + len(sec.text.split()) <= cfg.max_words:
                 heading = prev.heading_path if prev.heading_path else sec.heading_path
                 text = prev.text
                 if sec.heading_path and sec.heading_path != prev.heading_path:

@@ -5,8 +5,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:19+00:00",
+    "fingerprint": "66afda5c561e918f5f9a711037a816114e8d18e9ca895bd942c1e8a7b054b88d",
     "last_modified_header": null,
-    "raw_sha256": "a8d77bb999b634803c9b202295586c2b38cbd400fd9e0aab57118256e4570418",
     "url": "https://www.ea.govt.nz/about-us/what-we-do/"
   },
   "ea_about-us_who-we-are": {
@@ -15,8 +15,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:16+00:00",
+    "fingerprint": "a391a6066988ca7195314bd945b437f906b703fc02f065c82dbd1ccf38cf8c5b",
     "last_modified_header": null,
-    "raw_sha256": "6faf3aaf250703b02dbdbba8a75e7357c4ab85ee22abe1f4954849e17847e27d",
     "url": "https://www.ea.govt.nz/about-us/who-we-are/"
   },
   "ea_about-us_who-we-are_how-we-are-funded": {
@@ -25,8 +25,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:17+00:00",
+    "fingerprint": "979f5542ad8d494eea91eed63d06bf3d4745613a6f0900406c6cc61ef3a76971",
     "last_modified_header": null,
-    "raw_sha256": "3378ef33c08f7a9a8b128a3eacb5616b33d6c1ad66d8b9e64bc8aa067adad693",
     "url": "https://www.ea.govt.nz/about-us/who-we-are/how-we-are-funded/"
   },
   "ea_code-and-compliance_acts-and-regulations": {
@@ -35,8 +35,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:09+00:00",
+    "fingerprint": "979aca9ac40a665ae940979388158f4d9b57245fe8b582163d695386e0639368",
     "last_modified_header": null,
-    "raw_sha256": "bb2fd90347969afc90efc767368069b2bfaf8615ccaa947628e882469ba49ba7",
     "url": "https://www.ea.govt.nz/code-and-compliance/acts-and-regulations/"
   },
   "ea_code-and-compliance_code": {
@@ -45,8 +45,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:08+00:00",
+    "fingerprint": "a36ea17b20dcf093b7dfd69df11ac3a7ff09f6e6e0fa098aaf59f420f86b9f62",
     "last_modified_header": null,
-    "raw_sha256": "7581f761655b4e3ca740b1beb09c6400981bfdeaa30aa22691d9dbf80d9d5047",
     "url": "https://www.ea.govt.nz/code-and-compliance/code/"
   },
   "ea_code-and-compliance_compliance-monitoring-enforcement": {
@@ -55,8 +55,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:11+00:00",
+    "fingerprint": "5d97f53c00bc05b21741da41ce4ba905b53b0c4bb671e749f485d53f28ca7883",
     "last_modified_header": null,
-    "raw_sha256": "903d593138ab20c67860d93d3e8d70e2420eb24e55e522ba99f762431c5f651f",
     "url": "https://www.ea.govt.nz/code-and-compliance/compliance-monitoring-enforcement/"
   },
   "ea_code-and-compliance_exemptions": {
@@ -65,8 +65,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:14+00:00",
+    "fingerprint": "b094ad9ef5afd1003f71404b5cf3fe4a55080fa87ffc474d0af267bb0d95c5a8",
     "last_modified_header": null,
-    "raw_sha256": "beea217172b3987d773aa9a70acc94160c9065da55b1027215ea3e5f43abb3f2",
     "url": "https://www.ea.govt.nz/code-and-compliance/exemptions/"
   },
   "ea_code-and-compliance_report-a-breach": {
@@ -75,8 +75,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:13+00:00",
+    "fingerprint": "155ec86832be232f68eba98514df283705a2c061c412954fc7a1aef2f926c178",
     "last_modified_header": null,
-    "raw_sha256": "3dc851b5f11f3c43701fc61dd2df987bb23086650b9617ac2a7579c8d04bc37d",
     "url": "https://www.ea.govt.nz/code-and-compliance/report-a-breach/"
   },
   "ea_data-and-insights_charts-and-dashboards_hedging-with-base-load-futures-tutorial": {
@@ -85,8 +85,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:06+00:00",
+    "fingerprint": "466eb9206ad63fee7a790009b385b415f1b303ab4f766b7818bb8e1f0eef26b2",
     "last_modified_header": null,
-    "raw_sha256": "01ae270a5f8efa7324a82e4fd7686f699402cb57a0e7ec97c146b0f79f001271",
     "url": "https://www.ea.govt.nz/data-and-insights/charts-and-dashboards/hedging-with-base-load-futures-tutorial/"
   },
   "ea_data-and-insights_how-to-access-our-downloadable-datasets": {
@@ -95,8 +95,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:03+00:00",
+    "fingerprint": "400b951bda3af0fc4040d8550dbfe4c2222d7797edfd47f52608f3328da52339",
     "last_modified_header": null,
-    "raw_sha256": "24e8c3e6620bd31396b2dcc6f5eddf5bca4111d47d4bc442675df1ad9fffcf16",
     "url": "https://www.ea.govt.nz/data-and-insights/how-to-access-our-downloadable-datasets/"
   },
   "ea_data-and-insights_tools-and-apis": {
@@ -105,8 +105,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:05+00:00",
+    "fingerprint": "6bf735d4b92746474d24c240e95485703117aeb36f2c09a4e3f927485cf93145",
     "last_modified_header": null,
-    "raw_sha256": "cbdffc5185f8527d5ce763e4deac3fecd1b12eeb034afb0aeae9cebe0e2c39e3",
     "url": "https://www.ea.govt.nz/data-and-insights/tools-and-apis/"
   },
   "ea_industry_distribution_about": {
@@ -115,8 +115,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:40+00:00",
+    "fingerprint": "a21730fb8f27bbbb7b11e52aa79ff3837a4ca000a955b10d5b0aeb8037772e26",
     "last_modified_header": null,
-    "raw_sha256": "167a4563cb8c2ee2b030f7726d9494b6ea270f8d099e9c3ee05a911211b0cfe8",
     "url": "https://www.ea.govt.nz/industry/distribution/about/"
   },
   "ea_industry_distribution_distributed-generation": {
@@ -125,8 +125,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:43+00:00",
+    "fingerprint": "6b117aac4f52b9a186812a297ba80babcf2cda7b5d09d66646e5e00f11b7dc73",
     "last_modified_header": null,
-    "raw_sha256": "d8cfd69dfe2cbbafcc42735056ff6307de505b08623b7b46b7cef5877a48fb8f",
     "url": "https://www.ea.govt.nz/industry/distribution/distributed-generation/"
   },
   "ea_industry_distribution_distribution-losses": {
@@ -135,8 +135,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:44+00:00",
+    "fingerprint": "3d9f5c2ffb511cae0c655f440423c9b1084e5890e89a59802e09bb913e89c653",
     "last_modified_header": null,
-    "raw_sha256": "79014bb1fd3536e6645ec5117a0341ae5f8434de3540b7736755de0f4c7ee085",
     "url": "https://www.ea.govt.nz/industry/distribution/distribution-losses/"
   },
   "ea_industry_distribution_distribution-pricing": {
@@ -145,8 +145,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:41+00:00",
+    "fingerprint": "2e1236646660190526e78c94482c2f4e29706c36c21c1a42e32542454e3d20f3",
     "last_modified_header": null,
-    "raw_sha256": "6e39082bcb8c5e8bde2461d0c143a8487655c503eeb1c0c94d2300c5093c8611",
     "url": "https://www.ea.govt.nz/industry/distribution/distribution-pricing/"
   },
   "ea_industry_electricity-innovation-sandbox_about": {
@@ -155,8 +155,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:00+00:00",
+    "fingerprint": "7fa55373a68a6ec522e824ef5334197be6b090a6da46fc8ac626d0b247e2aed2",
     "last_modified_header": null,
-    "raw_sha256": "7c068e1115e2402c18d148a5d466d2cd27648d7faed0c56a0ab0a88683331efd",
     "url": "https://www.ea.govt.nz/industry/electricity-innovation-sandbox/about/"
   },
   "ea_industry_mosp": {
@@ -165,8 +165,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:52+00:00",
+    "fingerprint": "d74aca7df10cae7d5d27dc13022d208c0241d9883ce49b8b4075936a99501644",
     "last_modified_header": null,
-    "raw_sha256": "66603eda4262bc1ea144ad4f4419df66dfe62ac1835fd2ec4ed5964bdf562bfe",
     "url": "https://www.ea.govt.nz/industry/mosp/"
   },
   "ea_industry_mosp_clearing-manager": {
@@ -175,8 +175,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:54+00:00",
+    "fingerprint": "32a3cc00d6383aa1dd9bcd9230fe481ff16598e74a8e7e4b3fcb7798e3043d24",
     "last_modified_header": null,
-    "raw_sha256": "06066e7bbb89f086952a8c6acbed08c66c5b64bfb941110f990ae09c9ba787b0",
     "url": "https://www.ea.govt.nz/industry/mosp/clearing-manager/"
   },
   "ea_industry_mosp_ftr-manager": {
@@ -185,8 +185,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:55+00:00",
+    "fingerprint": "be7128ab0c7814b9008700594810a167ab241f7e3c985cb0935400f8bbd7ebb2",
     "last_modified_header": null,
-    "raw_sha256": "19e8d19e0162b2a0fae0985aaf7d908fdfdf30957a00c8004410c650a3a25ed7",
     "url": "https://www.ea.govt.nz/industry/mosp/ftr-manager/"
   },
   "ea_industry_mosp_reconciliation-manager": {
@@ -195,8 +195,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:57+00:00",
+    "fingerprint": "467830126fcf7a6114fe878f7f61550d8f5424ca33771d00f5f60a6ce3d37975",
     "last_modified_header": null,
-    "raw_sha256": "0bfc76a57725f5e5d178003978cac1032ad4a53ec3a06a8fdffacc6094ca0f47",
     "url": "https://www.ea.govt.nz/industry/mosp/reconciliation-manager/"
   },
   "ea_industry_mosp_system-operator": {
@@ -205,8 +205,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:58+00:00",
+    "fingerprint": "c60af67e097cf5ac18dd6eb49ccea5df48a7e356ea8110ffd830a84f65e852b7",
     "last_modified_header": null,
-    "raw_sha256": "9fe924c3fa5d63b915847064e5ec090fcb04f4a764affdf0191cf7e41ccc4354",
     "url": "https://www.ea.govt.nz/industry/mosp/system-operator/"
   },
   "ea_industry_new-participants": {
@@ -215,8 +215,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:38:01+00:00",
+    "fingerprint": "064784123cbbd92ed978cf617293bf881aebf1aa35635db6c46a709a22d82737",
     "last_modified_header": null,
-    "raw_sha256": "b31975e22b7d3827da1616264fba9aff6205581c3fae110bcbfcbe0e3b5c6381",
     "url": "https://www.ea.govt.nz/industry/new-participants/"
   },
   "ea_industry_retail": {
@@ -225,8 +225,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:46+00:00",
+    "fingerprint": "d5cde0d82ee56abed0483e5f97fb9ffb4d01457e418884fd433ab9ed0bc72630",
     "last_modified_header": null,
-    "raw_sha256": "92b56cce7b199ec94f8d5b8122c4551bf805875ad518beec69dc55029eb0af49",
     "url": "https://www.ea.govt.nz/industry/retail/"
   },
   "ea_industry_retail_electricity-registry": {
@@ -235,8 +235,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:47+00:00",
+    "fingerprint": "e8a6cba5671345a9ab983c0c33672ee77246a1753f006fd2e33f4a8e06c39d27",
     "last_modified_header": null,
-    "raw_sha256": "37950e44eb7f16f958ea749041cce4ba5900a461568bbba3023c5ffa8961be8c",
     "url": "https://www.ea.govt.nz/industry/retail/electricity-registry/"
   },
   "ea_industry_retail_metering": {
@@ -245,8 +245,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:49+00:00",
+    "fingerprint": "8dbc9773378d241a0e1981e381d1aecdb26287f644c459bebe74312d98019b00",
     "last_modified_header": null,
-    "raw_sha256": "a1276daf7fb60d7fef3acb874ad01c84aecbc55bee07558e674dc756f711d68e",
     "url": "https://www.ea.govt.nz/industry/retail/metering/"
   },
   "ea_industry_retail_reconciliation": {
@@ -255,8 +255,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:50+00:00",
+    "fingerprint": "476cc57af5d3498ecb8efc993631e437ae5a2857de2bef5aec52b67f65631789",
     "last_modified_header": null,
-    "raw_sha256": "34ab7d5f360212d433c19c0c6a2fa4f77164c3dcf57b5a0063c5ee9fdb6ff56c",
     "url": "https://www.ea.govt.nz/industry/retail/reconciliation/"
   },
   "ea_industry_transmission": {
@@ -265,8 +265,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:38+00:00",
+    "fingerprint": "155646378e8f8f066691619b6b619462ad2c7019a29bc7ef98ba8cd8774373f7",
     "last_modified_header": null,
-    "raw_sha256": "f35c6bc3a372a1faee5b5da431167606dd4533076aa73396340d455cf624b33d",
     "url": "https://www.ea.govt.nz/industry/transmission/"
   },
   "ea_industry_wholesale": {
@@ -275,8 +275,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:28+00:00",
+    "fingerprint": "7edaaf83dcaec43d4fe1a23228656f42d50ef9d911127ab5864d3d397410ef47",
     "last_modified_header": null,
-    "raw_sha256": "19d83be97700fe8694ba7efd25c310f832f93f1ef973e656517c79470d750b60",
     "url": "https://www.ea.govt.nz/industry/wholesale/"
   },
   "ea_industry_wholesale_about-thermal-fuels": {
@@ -285,8 +285,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:36+00:00",
+    "fingerprint": "165ce99b7774bc4d68ebc9462472f79c5f646e7c2a4f0f12fa2e511f5396f8ac",
     "last_modified_header": null,
-    "raw_sha256": "f4918f634e8349fdf97aa021cfceaff5face61ea7e99cafbad470d1bdcb65214",
     "url": "https://www.ea.govt.nz/industry/wholesale/about-thermal-fuels/"
   },
   "ea_industry_wholesale_hedge-market": {
@@ -295,8 +295,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:30+00:00",
+    "fingerprint": "881cf3df436ed82ab9c4ecd175355014bf352f75f6d995e8e31104a5e46dc264",
     "last_modified_header": null,
-    "raw_sha256": "7df7b2a60c2d7c6c46e3a4e47ae9016e2aa55dc30653cf3489159e7e089162b3",
     "url": "https://www.ea.govt.nz/industry/wholesale/hedge-market/"
   },
   "ea_industry_wholesale_security-of-supply": {
@@ -305,8 +305,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:32+00:00",
+    "fingerprint": "3f3cae017f702795f4d867d2c1184e0488f9ba0373739529d9e1f935b3136063",
     "last_modified_header": null,
-    "raw_sha256": "46f03bce7af67ede393480f5575c2b03f49852581c047a74581f7a2310266293",
     "url": "https://www.ea.govt.nz/industry/wholesale/security-of-supply/"
   },
   "ea_industry_wholesale_spot-market": {
@@ -315,8 +315,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:29+00:00",
+    "fingerprint": "2fd213d5d44b8526351820557c071ffcc675213aaf9ced3becd4a2c2affe0090",
     "last_modified_header": null,
-    "raw_sha256": "06d5f0fcf82ec4f3f481d4fc794fc0e47e77add4f59f582e9f9882bbcaa87966",
     "url": "https://www.ea.govt.nz/industry/wholesale/spot-market/"
   },
   "ea_industry_wholesale_uts": {
@@ -325,8 +325,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:35+00:00",
+    "fingerprint": "49f89a20d98414d7fb1bd5f496a2f16d7744461604483941f963e2edca19b785",
     "last_modified_header": null,
-    "raw_sha256": "5a6931388e00ab8a11051752a4d8fea87286b9b663e852a7ac7c4d13a4440f79",
     "url": "https://www.ea.govt.nz/industry/wholesale/uts/"
   },
   "ea_industry_wholesale_wits": {
@@ -335,8 +335,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:34+00:00",
+    "fingerprint": "245049723997e2136e3c0ff4e97c42e13116bdc6273ebac4116ee13b0d684f8e",
     "last_modified_header": null,
-    "raw_sha256": "22804404a4aa183b3dc04a6105061a06b4e24e4c7369a088ad6f09f69d45f79c",
     "url": "https://www.ea.govt.nz/industry/wholesale/wits/"
   },
   "ea_your-power_bill": {
@@ -345,8 +345,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:09+00:00",
+    "fingerprint": "20e29eed2e3a1080eae5827b7d977281738d0ddcc7aadef70f6b298bb135409f",
     "last_modified_header": null,
-    "raw_sha256": "583d8a557046feea521407cb0373641ab018caa84ee4ee1f4ae069d63345132b",
     "url": "https://www.ea.govt.nz/your-power/bill/"
   },
   "ea_your-power_compare-and-switch": {
@@ -355,8 +355,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:12+00:00",
+    "fingerprint": "0da64ae80386d63d3867a6cb35bfdc053412301624ee0b7dc847a03ab7a1d175",
     "last_modified_header": null,
-    "raw_sha256": "b4fbda3ff11022b8b096359cac96d5986ff80f5966066a29469b2c81ed360a4a",
     "url": "https://www.ea.govt.nz/your-power/compare-and-switch/"
   },
   "ea_your-power_consumer-care-obligations": {
@@ -365,8 +365,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:16+00:00",
+    "fingerprint": "2911250eb63616195c272ad64882b93d5cbdeedcd64c482037d31e43f98d2ab5",
     "last_modified_header": null,
-    "raw_sha256": "98f67fc5d296dea60485534021dc8e2be761fd1d3d52df7a413197827e0f79c0",
     "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/"
   },
   "ea_your-power_consumer-care-obligations_if-you-rely-on-electricity-for-medical-reasons": {
@@ -375,8 +375,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:20+00:00",
+    "fingerprint": "b2bd469b8dd8030357c3c1b908b679b1865249c5e2676090921d8b9202d8d6d9",
     "last_modified_header": null,
-    "raw_sha256": "8734cc4368192d905f6e54c1b3c7ecd3d8feb38ede76dcb1a7aa06f56b975722",
     "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-you-rely-on-electricity-for-medical-reasons/"
   },
   "ea_your-power_consumer-care-obligations_if-your-power-company-doesnt-meet-their-obligations": {
@@ -385,8 +385,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:21+00:00",
+    "fingerprint": "3066adc0ac8f708cf1f8194eea30ed58fdc3e1dcf90560e498dd3fb0d67a51b8",
     "last_modified_header": null,
-    "raw_sha256": "037697639bcc12ce93177b6031f8854dd983b8aae043fb829a4b1447fff3b152",
     "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-your-power-company-doesnt-meet-their-obligations/"
   },
   "ea_your-power_consumer-care-obligations_if-youre-finding-it-hard-to-pay-your-bill": {
@@ -395,8 +395,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:19+00:00",
+    "fingerprint": "b2761a97cbbc4aba4c3c8cb1566b94c62eb7c3c3db7d01b112e6be783f58b99f",
     "last_modified_header": null,
-    "raw_sha256": "1b2474c70c91dbbaefc397bd49332276f871b3e10a6686b08cef31a79587566b",
     "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-finding-it-hard-to-pay-your-bill/"
   },
   "ea_your-power_consumer-care-obligations_if-youre-signing-up-to-a-new-power-company": {
@@ -405,8 +405,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:18+00:00",
+    "fingerprint": "f3c1f7f96275ebab0eb7231bd5c10e10f8462da2083c71b7d2f8826a00ff495b",
     "last_modified_header": null,
-    "raw_sha256": "29dcb30439199c256138c602bcd9f9d5ba4fb808ae8092830bbbbf3afe9e5de2",
     "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-signing-up-to-a-new-power-company/"
   },
   "ea_your-power_how-electricity-works": {
@@ -415,8 +415,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:07+00:00",
+    "fingerprint": "25c61ff8a1e359ea80d0549b9b2f9b759ceb98e693e3ffaea08ba9576fb0ed2f",
     "last_modified_header": null,
-    "raw_sha256": "33cb628e33bef8f0be4b79a3a30acc5c257e7380d645d47f70f51719961fdad9",
     "url": "https://www.ea.govt.nz/your-power/how-electricity-works/"
   },
   "ea_your-power_keeping-the-lights-on": {
@@ -425,8 +425,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:13+00:00",
+    "fingerprint": "d83edd2667b68828358a1058c17bbb2abc0c334cb467efb0301a2868e835da06",
     "last_modified_header": null,
-    "raw_sha256": "6cbd6e10e911a2220ef21d02a0a7dc52df5fea351fa53993a1ef62160766ac63",
     "url": "https://www.ea.govt.nz/your-power/keeping-the-lights-on/"
   },
   "ea_your-power_meters": {
@@ -435,8 +435,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:23+00:00",
+    "fingerprint": "ea573400dc4ee00c445aa5bb6b1b46e46e7000d884d2458ee132aa3d6278a27e",
     "last_modified_header": null,
-    "raw_sha256": "7716cfe390e3b39388857303f7835df69c7fc5fff8ad8da8dcf0427e652b7497",
     "url": "https://www.ea.govt.nz/your-power/meters/"
   },
   "ea_your-power_new-zealands-electricity-sector": {
@@ -445,8 +445,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:08+00:00",
+    "fingerprint": "643c7c3abcdc4c85daad162761ea8f42b94e1ac0f506d1a1cf6fc99e8dd73cc1",
     "last_modified_header": null,
-    "raw_sha256": "146080bbe2e32890f717c6dc46c6875a10416b40ddc1fa47a1c96600aad8c5da",
     "url": "https://www.ea.govt.nz/your-power/new-zealands-electricity-sector/"
   },
   "ea_your-power_plug-in-generation": {
@@ -455,8 +455,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:26+00:00",
+    "fingerprint": "f8555890c4c3dd5dc02dd7425a3616940239787deaca60994fb72cd154151474",
     "last_modified_header": null,
-    "raw_sha256": "1c1ee3a9a4a9e7a2627e4ad5c227c7c33bdbcafd3fafc71572eeb11cc96f94ad",
     "url": "https://www.ea.govt.nz/your-power/plug-in-generation/"
   },
   "ea_your-power_power-outages": {
@@ -465,8 +465,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:15+00:00",
+    "fingerprint": "3cefba849bf0481aafa671d730597a33c446e59c87e2fe44cf84f045e2448f8e",
     "last_modified_header": null,
-    "raw_sha256": "b84163683fee20969444f373c64cf549235eb2b479e0e683748e71c6b0c847f2",
     "url": "https://www.ea.govt.nz/your-power/power-outages/"
   },
   "ea_your-power_solar-power": {
@@ -475,8 +475,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:25+00:00",
+    "fingerprint": "960dc177de1f8ab1386f6054bbe2ae0fce0dc2a31d5439b07d4cc8426d8d7c33",
     "last_modified_header": null,
-    "raw_sha256": "edee6b3ca1db1797b58db67f234404f467badf2a84c54b6f4cd07440b35b90db",
     "url": "https://www.ea.govt.nz/your-power/solar-power/"
   },
   "ea_your-power_ways-to-save-energy_how-to-get-cheaper-power-bills-with-a-time-of-use-plan": {
@@ -485,8 +485,8 @@
     ],
     "etag": null,
     "fetched_at": "2026-12-15T02:37:11+00:00",
+    "fingerprint": "f8bb70aaebf920170c190fc17d44a4d1f5865c25c1ee9a171624f5a4d31a10af",
     "last_modified_header": null,
-    "raw_sha256": "584f580fec2c6adfedb41e239f56f79e973bf0bf5d321202f4adbf40d74b43d9",
     "url": "https://www.ea.govt.nz/your-power/ways-to-save-energy/how-to-get-cheaper-power-bills-with-a-time-of-use-plan/"
   }
 }

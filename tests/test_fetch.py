@@ -35,8 +35,20 @@ def test_fetch_conditional_gone_and_errors(tmp_path):
     assert report.failed == ["site_c"]
     index = load_index(tmp_path)
     assert set(index) == {"site_a", "site_c"}  # 503 keeps the previous copy
-    assert (tmp_path / "site_c.html").exists()
-    assert not (tmp_path / "site_b.html").exists()
+    assert (tmp_path / "site_c.html.gz").exists()
+    assert not (tmp_path / "site_b.html.gz").exists()
+
+
+def test_volatile_markup_does_not_count_as_a_change(tmp_path):
+    version = {"js": "site.aaa.js"}
+
+    def handler(req):
+        return httpx.Response(200, text=f'<script src="{version["js"]}"></script><p>same</p>')
+
+    fetch_snapshot(_sources("a"), tmp_path, client=_client(handler), delay_s=0)
+    version["js"] = "site.bbb.js"  # a redeploy changes the bundle hash only
+    report = fetch_snapshot(_sources("a"), tmp_path, client=_client(handler), delay_s=0)
+    assert report.not_modified == ["site_a"]
 
 
 def test_removed_from_sources_is_dropped(tmp_path):

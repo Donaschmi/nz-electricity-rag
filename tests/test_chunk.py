@@ -31,10 +31,12 @@ def test_long_section_windows_respect_size_and_overlap():
     assert [c.ordinal for c in chunks] == list(range(len(chunks)))
 
 
-def test_tiny_sections_under_same_parent_are_merged():
+def test_tiny_sections_are_merged_into_the_next():
     doc = make_doc("d1", {"A": "short one.", "A2": "short two.", "B": "y " * 100})
-    # make_doc gives single-level headings, so A and A2 have different parents -> not merged
-    assert len(chunk_document(doc)) == 3
+    chunks = chunk_document(doc)
+    assert len(chunks) == 1  # A (2 words) + A2 (2 words) + B (100 words) fit in one chunk
+    assert chunks[0].section == "A"
+    assert "A2:" in chunks[0].text and "short two." in chunks[0].text
 
 
 def test_never_spans_two_top_level_sections():

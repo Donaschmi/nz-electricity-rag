@@ -23,7 +23,7 @@ from pathlib import Path
 from emrag.chunk import ChunkConfig, chunk_document
 from emrag.embed import Embedder
 from emrag.extract import extract_html, extract_markdown
-from emrag.fetch import load_index
+from emrag.fetch import load_index, read_snapshot, snapshot_path
 from emrag.models import Document, IndexedDoc
 from emrag.sources import SourceList
 from emrag.stores.base import VectorStore
@@ -71,16 +71,16 @@ def load_documents(sources: SourceList, snapshot_dir: str | Path) -> list[Docume
     docs: list[Document] = []
     for src in sources.web:
         meta = index.get(src.doc_id)
-        html_path = snapshot_dir / f"{src.doc_id}.html"
-        if meta is None or not html_path.exists():
+        if meta is None or not snapshot_path(snapshot_dir, src.doc_id).exists():
             log.warning("no snapshot for %s (run `emrag fetch`); skipping", src.url)
             continue
         doc = extract_html(
-            html_path.read_bytes(),
+            read_snapshot(snapshot_dir, src.doc_id),
             doc_id=src.doc_id,
             url=src.url,
             access=src.access,
             last_modified_header=meta.get("last_modified_header"),
+            first_seen=(meta.get("fetched_at") or "")[:10] or None,
         )
         if not doc.sections:
             log.warning("no text extracted from %s; skipping", src.url)

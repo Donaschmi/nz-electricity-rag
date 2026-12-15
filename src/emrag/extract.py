@@ -34,6 +34,8 @@ _LAST_UPDATED = re.compile(
     re.I,
 )
 _WS = re.compile(r"\s+")
+# Table-of-contents headings ("On this page —") are navigation, not sections.
+_SKIP_HEADINGS = re.compile(r"^(on this page|contents|in this section|related)\b", re.I)
 
 
 def normalise(text: str) -> str:
@@ -85,10 +87,10 @@ def _is_chrome(node: Node) -> bool:
     return bool(_DROP_HINTS.search(hint))
 
 
-def _has_block_ancestor(node: Node, root: Node) -> bool:
+def _has_block_ancestor(node: Node, root: Node, transparent: set[int]) -> bool:
     parent = node.parent
     while parent is not None and parent is not root:
-        if parent.tag in _BLOCKS:
+        if parent.tag in _BLOCKS and parent.mem_id not in transparent:
             return True
         parent = parent.parent
     return False
@@ -101,7 +103,13 @@ def extract_html(
     url: str,
     access: tuple[str, ...],
     last_modified_header: str | None = None,
+    first_seen: str | None = None,
 ) -> Document:
+    """Extract title, heading-scoped sections and a date.
+
+    Date precedence: "Last updated" text on the page, then the HTTP Last-Modified
+    header, then the date our fetcher first saw this version of the page.
+    """
     tree = HTMLParser(html)
 
     title = ""
@@ -119,7 +127,7 @@ def extract_html(
 
     page_text = normalise(root.text(separator=" "))
     last_modified = _parse_date(m.group(1)) if (m := _LAST_UPDATED.search(page_text)) else None
-    last_modified = last_modified or _http_date(last_modified_header)
+    last_modified = last_modified or _http_date(last_modified_header) or first_seen
 
     doomed = list(root.css(_DROP_TAGS))
     if root.tag in ("body", "html", "-undef"):
@@ -142,6 +150,7 @@ def extract_html(
 
     sections: list[Section] = []
     path: list[str] = []
+    levels: list[int] = []
     buf: list[str] = []
 
     def flush() -> None:
@@ -151,20 +160,29 @@ def extract_html(
         buf.clear()
 
     selector = ", ".join([*_HEADINGS, *_BLOCKS])
+    heading_sel = ", ".join(_HEADINGS)
+    # Blocks that contain headings (e.g. <li> "cards" with an <h3> inside) are treated
+    # as transparent containers: their heading and paragraphs are processed one by one.
+    transparent = {
+        n.mem_id for n in root.css(", ".join(_BLOCKS)) if n.css_first(heading_sel) is not None
+    }
     for node in root.css(selector):
         if node.tag in _HEADINGS:
             heading = normalise(node.text())
-            if not heading:
+            if not heading or _SKIP_HEADINGS.match(heading):
                 continue
             flush()
             level = _HEADINGS[node.tag]
-            # h1 is the page title; sections are keyed on h2..h4
-            depth = max(level - 2, 0)
-            path[:] = path[:depth]
-            if level > 1:
-                path.append(heading)
+            if level == 1:  # the page title, already captured
+                continue
+            # heading stack: a new heading closes every open heading at its level or deeper
+            while levels and levels[-1] >= level:
+                levels.pop()
+                path.pop()
+            levels.append(level)
+            path.append(heading)
             continue
-        if _has_block_ancestor(node, root):
+        if node.mem_id in transparent or _has_block_ancestor(node, root, transparent):
             continue  # nested list items etc. are already part of their parent's text
         text = normalise(node.text(separator=" "))
         if text and (not buf or buf[-1] != text) and not _LAST_UPDATED.fullmatch(text):

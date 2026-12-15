@@ -43,3 +43,21 @@ def test_aggregate_and_thresholds():
     assert check_thresholds(m, {"hit_rate": 0.8, "mrr": 0.8, "max_leakage": 0}) == [
         "mrr=0.75 < 0.8"
     ]
+
+
+def test_question_set_references_real_documents():
+    """Guard against typos in eval/questions.yaml: every expected doc must exist."""
+    from pathlib import Path
+
+    from emrag.evaluation import load_questions
+    from emrag.sources import load_sources
+    from emrag.sync import load_documents
+
+    root = Path(__file__).parent.parent
+    ids = {
+        d.doc_id
+        for d in load_documents(load_sources(root / "sources.yaml"), root / "data/snapshot")
+    }
+    questions, _ = load_questions(root / "eval/questions.yaml")
+    missing = {e for q in questions for e in q.expected} - ids
+    assert not missing

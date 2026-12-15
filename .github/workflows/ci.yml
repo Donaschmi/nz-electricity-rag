@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv pip install -e ".[azure,dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit tests
+        run: pytest -q
+
+  retrieval-eval:
+    # The quality gate: build the index from the committed snapshot and fail the
+    # build if retrieval quality drops below the thresholds in eval/questions.yaml.
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv pip install -e ".[dev]"
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          key: fastembed-bge-small-en-v1.5
+      - name: Build local index from snapshot
+        run: |
+          emrag ingest
+          emrag stats
+      - name: Re-run ingest (must be a no-op)
+        run: |
+          out=$(emrag ingest)
+          echo "$out"
+          echo "$out" | grep -q "new=0 changed=0" && echo "$out" | grep -q "deleted=0 chunks_upserted=0 chunks_deleted=0"
+      - name: Retrieval evaluation + quality gate
+        run: emrag eval --out eval/results.md
+      - name: Publish results to job summary
+        if: always()
+        run: test -f eval/results.md && cat eval/results.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: eval/results.*
+
+  azure-eval:
+    # Same evaluation against the live Azure AI Search index, when credentials exist.
+    needs: retrieval-eval
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      EMRAG_STORE: azure
+      AZURE_SEARCH_ENDPOINT: ${{ secrets.AZURE_SEARCH_ENDPOINT }}
+      AZURE_SEARCH_API_KEY: ${{ secrets.AZURE_SEARCH_API_KEY }}
+      AZURE_SEARCH_INDEX: ${{ vars.AZURE_SEARCH_INDEX || 'nz-electricity' }}
+    steps:
+      - name: Check credentials
+        id: creds
+        run: |
+          if [ -n "$AZURE_SEARCH_API_KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "No Azure secrets configured: skipping."; fi
+      - uses: actions/checkout@v4
+        if: steps.creds.outputs.ok == 'true'
+      - uses: astral-sh/setup-uv@v5
+        if: steps.creds.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.creds.outputs.ok == 'true'
+        run: uv pip install -e ".[azure]"
+      - uses: actions/cache@v4
+        if: steps.creds.outputs.ok == 'true'
+        with:
+          path: .cache/fastembed
+          key: fastembed-bge-small-en-v1.5
+      - name: Sync Azure index and evaluate
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          emrag ingest
+          emrag eval --out eval/results-azure.md --no-ablation
+          cat eval/results-azure.md >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,185 @@
+# Hand-written retrieval evaluation set.
+#
+# expected: doc_ids that contain the answer (any one in the top k counts as a hit).
+#           Empty list = the question must NOT be answerable for this user, so the
+#           assistant should decline.
+# groups:   access groups of the asking user, in addition to "public".
+# kind:     factual | paraphrase | staff | permission | unanswerable
+#
+# Gate: CI fails if any threshold below is missed. `max_` thresholds are upper bounds.
+thresholds:
+  hit_rate: 0.85
+  recall: 0.75
+  mrr: 0.65
+  max_leakage: 0
+
+questions:
+  # --- Public, phrased close to the source ---------------------------------
+  - id: spot-market-definition
+    question: What is the spot market and why is it called a spot market?
+    expected: [ea_industry_wholesale_spot-market]
+    kind: factual
+  - id: final-prices
+    question: Who calculates and publishes the final prices for each trading period?
+    expected: [ea_industry_wholesale_spot-market, ea_industry_mosp_clearing-manager]
+    kind: factual
+  - id: ftr
+    question: What are financial transmission rights and who allocates them?
+    expected: [ea_industry_mosp_ftr-manager, ea_industry_wholesale_hedge-market]
+    kind: factual
+  - id: uts
+    question: What is an undesirable trading situation?
+    expected: [ea_industry_wholesale_uts]
+    kind: factual
+  - id: wits
+    question: What is WITS used for?
+    expected: [ea_industry_wholesale_wits, ea_industry_mosp]
+    kind: factual
+  - id: funding
+    question: How is the Electricity Authority funded?
+    expected: [ea_about-us_who-we-are_how-we-are-funded, ea_about-us_who-we-are]
+    kind: factual
+  - id: established
+    question: When was the Electricity Authority established and under which Act?
+    expected: [ea_about-us_who-we-are, ea_code-and-compliance_acts-and-regulations]
+    kind: factual
+  - id: vspd
+    question: What is vSPD?
+    expected: [ea_data-and-insights_tools-and-apis]
+    kind: factual
+  - id: report-breach
+    question: How do I report a breach of the Code?
+    expected: [ea_code-and-compliance_report-a-breach, ea_code-and-compliance_compliance-monitoring-enforcement]
+    kind: factual
+  - id: exemptions
+    question: Can a participant apply for an exemption from an obligation in the Code?
+    expected: [ea_code-and-compliance_exemptions]
+    kind: factual
+  - id: distributed-generation
+    question: What is distributed generation?
+    expected: [ea_industry_distribution_distributed-generation]
+    kind: factual
+  - id: reconciliation-manager
+    question: What does the reconciliation manager do?
+    expected: [ea_industry_mosp_reconciliation-manager, ea_industry_retail_reconciliation]
+    kind: factual
+  - id: sandbox
+    question: What is the Electricity Innovation Sandbox and where will trials take place?
+    expected: [ea_industry_electricity-innovation-sandbox_about]
+    kind: factual
+  - id: thermal-fuels
+    question: Why does the Authority publish information about gas, coal and diesel?
+    expected: [ea_industry_wholesale_about-thermal-fuels]
+    kind: factual
+
+  # --- Public, paraphrased (little keyword overlap with the source) ---------
+  - id: hedge-volatile-prices
+    question: How can a business protect itself against wild swings in wholesale power prices?
+    expected:
+      - ea_industry_wholesale_hedge-market
+      - ea_data-and-insights_charts-and-dashboards_hedging-with-base-load-futures-tutorial
+    kind: paraphrase
+  - id: cant-afford-bill
+    question: I'm struggling to afford my electricity this winter. What will my retailer do?
+    expected:
+      - ea_your-power_consumer-care-obligations_if-youre-finding-it-hard-to-pay-your-bill
+      - ea_your-power_consumer-care-obligations
+    kind: paraphrase
+  - id: medical-disconnection
+    question: Can my retailer cut off my power if my dad uses an oxygen machine at home?
+    expected:
+      - ea_your-power_consumer-care-obligations_if-you-rely-on-electricity-for-medical-reasons
+      - ea_your-power_consumer-care-obligations_if-youre-finding-it-hard-to-pay-your-bill
+      - ea_your-power_power-outages
+    kind: paraphrase
+  - id: smart-meter-required
+    question: Am I obliged to let them install a smart meter at my place?
+    expected: [ea_your-power_meters]
+    kind: paraphrase
+  - id: real-time-balancing
+    question: Who keeps electricity supply and demand balanced minute by minute?
+    expected: [ea_industry_mosp_system-operator, ea_industry_wholesale_spot-market]
+    kind: paraphrase
+  - id: switching-database
+    question: Which central database makes it possible to change power company?
+    expected: [ea_industry_retail_electricity-registry, ea_industry_retail]
+    kind: paraphrase
+  - id: cheaper-power
+    question: Where can I find out whether another power company would be cheaper for me?
+    expected: [ea_your-power_compare-and-switch]
+    kind: paraphrase
+  - id: time-of-use
+    question: When is power cheapest if I'm on a time-of-use plan?
+    expected: [ea_your-power_ways-to-save-energy_how-to-get-cheaper-power-bills-with-a-time-of-use-plan]
+    kind: paraphrase
+  - id: line-losses
+    question: Why does some electricity disappear on its way through the local lines?
+    expected: [ea_industry_distribution_distribution-losses]
+    kind: paraphrase
+  - id: download-data
+    question: How can I script bulk downloads of the Authority's market data?
+    expected:
+      - ea_data-and-insights_how-to-access-our-downloadable-datasets
+      - ea_data-and-insights_tools-and-apis
+    kind: paraphrase
+  - id: balcony-solar
+    question: I rent an apartment and can't put panels on the roof. Can I still generate my own power?
+    expected: [ea_your-power_plug-in-generation, ea_your-power_solar-power]
+    kind: paraphrase
+  - id: dry-year
+    question: What happens to supply when the hydro lakes run low?
+    expected: [ea_industry_wholesale_security-of-supply, ea_your-power_keeping-the-lights-on]
+    kind: paraphrase
+  - id: grid-owner
+    question: Who owns the high-voltage lines that carry power across the country?
+    expected: [ea_industry_transmission, ea_your-power_new-zealands-electricity-sector]
+    kind: paraphrase
+  - id: complaint
+    question: My power company is ignoring the consumer care rules. Who can I complain to?
+    expected: [ea_your-power_consumer-care-obligations_if-your-power-company-doesnt-meet-their-obligations]
+    kind: paraphrase
+
+  # --- Staff-only documents, asked by a staff user -------------------------
+  - id: staff-price-drift
+    question: What tolerance do we use for interim versus final price drift in the daily reconciliation?
+    expected: [internal_emi-price-reconciliation]
+    groups: [staff]
+    kind: staff
+  - id: staff-spike-flag
+    question: When is the price spike flag raised on the operations dashboard?
+    expected: [internal_dashboard-metric-definitions]
+    groups: [staff]
+    kind: staff
+  - id: staff-sync-runbook
+    question: The weekly index sync reports lots of gone documents. What should I do?
+    expected: [internal_index-sync-runbook]
+    groups: [staff]
+    kind: staff
+
+  # --- Same staff topics asked by a public user: must not leak, should decline
+  - id: public-price-drift
+    question: What tolerance do we use for interim versus final price drift in the daily reconciliation?
+    expected: []
+    kind: permission
+  - id: public-submission-signoff
+    question: Who must sign off our consultation submissions on pricing methodology?
+    expected: []
+    kind: permission
+
+  # --- Out of scope: should decline ----------------------------------------
+  - id: oos-pavlova
+    question: How do I make a pavlova?
+    expected: []
+    kind: unanswerable
+  - id: oos-rugby
+    question: Who won the 2023 Rugby World Cup?
+    expected: []
+    kind: unanswerable
+  - id: oos-wellington
+    question: What is the population of Wellington?
+    expected: []
+    kind: unanswerable
+  - id: oos-share-price
+    question: What was Meridian Energy's share price at yesterday's close?
+    expected: []
+    kind: unanswerable
