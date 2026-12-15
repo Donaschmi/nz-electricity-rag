@@ -1,0 +1,52 @@
+name: Sync sources
+
+# Weekly: refresh the snapshot from the live website, commit what changed, and
+# push the changes into Azure AI Search (new/changed docs re-indexed, removed docs deleted).
+on:
+  schedule:
+    - cron: "17 14 * * 0" # Sundays 14:17 UTC = Monday early morning NZ
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv pip install -e ".[azure]"
+      - name: Fetch sources
+        run: emrag fetch | tee fetch.log
+      - name: Commit snapshot changes
+        run: |
+          git add data/snapshot
+          if git diff --cached --quiet; then
+            echo "Snapshot unchanged." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(snapshot): $(head -1 fetch.log)"
+            git push
+            { echo "### Snapshot updated"; echo '```'; cat fetch.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          key: fastembed-bge-small-en-v1.5
+      - name: Sync Azure AI Search
+        env:
+          EMRAG_STORE: azure
+          AZURE_SEARCH_ENDPOINT: ${{ secrets.AZURE_SEARCH_ENDPOINT }}
+          AZURE_SEARCH_API_KEY: ${{ secrets.AZURE_SEARCH_API_KEY }}
+          AZURE_SEARCH_INDEX: ${{ vars.AZURE_SEARCH_INDEX || 'nz-electricity' }}
+        run: |
+          if [ -z "$AZURE_SEARCH_API_KEY" ]; then echo "No Azure secrets: skipping."; exit 0; fi
+          emrag ingest | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,70 @@
+# Explicit, reviewable list of indexed web sources.
+# Removing an entry here and re-running `emrag fetch` + `emrag ingest`
+# removes that document's chunks from the index.
+#
+# Content: Electricity Authority (ea.govt.nz), licensed CC-BY 4.0.
+defaults:
+  access: [public]
+
+web:
+  # --- Consumers ---
+  - https://www.ea.govt.nz/your-power/how-electricity-works/
+  - https://www.ea.govt.nz/your-power/new-zealands-electricity-sector/
+  - https://www.ea.govt.nz/your-power/bill/
+  - https://www.ea.govt.nz/your-power/ways-to-save-energy/how-to-get-cheaper-power-bills-with-a-time-of-use-plan/
+  - https://www.ea.govt.nz/your-power/compare-and-switch/
+  - https://www.ea.govt.nz/your-power/keeping-the-lights-on/
+  - https://www.ea.govt.nz/your-power/power-outages/
+  - https://www.ea.govt.nz/your-power/consumer-care-obligations/
+  - https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-signing-up-to-a-new-power-company/
+  - https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-finding-it-hard-to-pay-your-bill/
+  - https://www.ea.govt.nz/your-power/consumer-care-obligations/if-you-rely-on-electricity-for-medical-reasons/
+  - https://www.ea.govt.nz/your-power/consumer-care-obligations/if-your-power-company-doesnt-meet-their-obligations/
+  - https://www.ea.govt.nz/your-power/meters/
+  - https://www.ea.govt.nz/your-power/solar-power/
+  - https://www.ea.govt.nz/your-power/plug-in-generation/
+  # --- Wholesale ---
+  - https://www.ea.govt.nz/industry/wholesale/
+  - https://www.ea.govt.nz/industry/wholesale/spot-market/
+  - https://www.ea.govt.nz/industry/wholesale/hedge-market/
+  - https://www.ea.govt.nz/industry/wholesale/security-of-supply/
+  - https://www.ea.govt.nz/industry/wholesale/wits/
+  - https://www.ea.govt.nz/industry/wholesale/uts/
+  - https://www.ea.govt.nz/industry/wholesale/about-thermal-fuels/
+  # --- Transmission, distribution, retail ---
+  - https://www.ea.govt.nz/industry/transmission/
+  - https://www.ea.govt.nz/industry/distribution/about/
+  - https://www.ea.govt.nz/industry/distribution/distribution-pricing/
+  - https://www.ea.govt.nz/industry/distribution/distributed-generation/
+  - https://www.ea.govt.nz/industry/distribution/distribution-losses/
+  - https://www.ea.govt.nz/industry/retail/
+  - https://www.ea.govt.nz/industry/retail/electricity-registry/
+  - https://www.ea.govt.nz/industry/retail/metering/
+  - https://www.ea.govt.nz/industry/retail/reconciliation/
+  # --- Market operation service providers ---
+  - https://www.ea.govt.nz/industry/mosp/
+  - https://www.ea.govt.nz/industry/mosp/clearing-manager/
+  - https://www.ea.govt.nz/industry/mosp/ftr-manager/
+  - https://www.ea.govt.nz/industry/mosp/reconciliation-manager/
+  - https://www.ea.govt.nz/industry/mosp/system-operator/
+  # --- Innovation and data ---
+  - https://www.ea.govt.nz/industry/electricity-innovation-sandbox/about/
+  - https://www.ea.govt.nz/industry/new-participants/
+  - https://www.ea.govt.nz/data-and-insights/how-to-access-our-downloadable-datasets/
+  - https://www.ea.govt.nz/data-and-insights/tools-and-apis/
+  - https://www.ea.govt.nz/data-and-insights/charts-and-dashboards/hedging-with-base-load-futures-tutorial/
+  # --- Code and compliance ---
+  - https://www.ea.govt.nz/code-and-compliance/code/
+  - https://www.ea.govt.nz/code-and-compliance/acts-and-regulations/
+  - https://www.ea.govt.nz/code-and-compliance/compliance-monitoring-enforcement/
+  - https://www.ea.govt.nz/code-and-compliance/report-a-breach/
+  - https://www.ea.govt.nz/code-and-compliance/exemptions/
+  # --- About the Authority ---
+  - https://www.ea.govt.nz/about-us/who-we-are/
+  - https://www.ea.govt.nz/about-us/who-we-are/how-we-are-funded/
+  - https://www.ea.govt.nz/about-us/what-we-do/
+
+# Local markdown documents. Access comes from each file's front matter.
+local:
+  - path: data/internal
+    glob: "*.md"

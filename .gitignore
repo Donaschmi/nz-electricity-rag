@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.duckdb
+*.duckdb.wal
+.pytest_cache/
+.ruff_cache/
+.cache/
+dist/
