@@ -43,3 +43,18 @@ def test_azure_filter_syntax_and_injection_guard():
     assert access_filter(["public", "staff"]) == "access/any(g: search.in(g, 'public,staff', ','))"
     with pytest.raises(ValueError):
         access_filter(["public') or true or ('"])
+
+
+def test_search_endpoint_validation():
+    from emrag.stores.factory import check_search_endpoint
+
+    assert (
+        check_search_endpoint("https://svc.search.windows.net/") == "https://svc.search.windows.net"
+    )
+    for bad in (
+        "https://svc.search.windows.net/indexes",
+        "https://portal.azure.com/#resource/x",
+        "svc.search.windows.net",
+    ):
+        with pytest.raises(SystemExit):
+            check_search_endpoint(bad)
