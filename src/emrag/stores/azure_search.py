@@ -15,11 +15,15 @@ Mapping of concepts:
 
 from __future__ import annotations
 
+import logging
+import time
 from collections.abc import Sequence
 
 import numpy as np
 
 from emrag.models import Chunk, Hit, IndexedDoc
+
+log = logging.getLogger(__name__)
 
 CANDIDATES = 50
 BATCH = 500  # well under the 1000 docs / 16 MB per-request limit
@@ -102,7 +106,18 @@ class AzureSearchStore:
         self.client = SearchClient(endpoint, index_name, cred)
 
     def ensure_schema(self, dim: int) -> None:
-        self.index_client.create_or_update_index(index_definition(self.index_name, dim))
+        from azure.core.exceptions import ResourceNotFoundError
+
+        created = self.index_client.create_or_update_index(index_definition(self.index_name, dim))
+        log.info("index %s ready (%d fields)", created.name, len(created.fields))
+        # A new index can take a moment to become visible to the data-plane endpoint.
+        for attempt in range(10):
+            try:
+                self.client.get_document_count()
+                return
+            except ResourceNotFoundError:
+                time.sleep(2 * (attempt + 1))
+        raise RuntimeError(f"index {self.index_name!r} was created but never became available")
 
     def upsert(self, chunks: Sequence[Chunk], vectors: np.ndarray) -> None:
         docs = [
